@@ -1,0 +1,94 @@
+.horario-formulario {
+    overflow: hidden;
+    border-radius: 18px;
+}
+
+.horario-formulario .card-header {
+    padding: 16px 20px;
+}
+
+.horario-formulario .card-body {
+    padding: clamp(20px, 4vw, 34px);
+}
+
+.grupo-horario {
+    height: 100%;
+    padding: 20px;
+    background: #f7f9f8;
+    border: 1px solid rgba(47, 77, 62, .13);
+    border-radius: 14px;
+}
+
+.grupo-horario h2 {
+    margin-bottom: 4px;
+    color: #2f4d3e !important;
+    font-size: 1.05rem;
+    font-weight: 750;
+}
+
+.grupo-horario p {
+    min-height: 42px;
+    margin-bottom: 18px;
+    color: #716e66;
+    font-size: .88rem;
+    line-height: 1.45;
+}
+
+.resumen-horario {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.resumen-estado {
+    padding: 14px;
+    background: #fff;
+    border: 1px solid rgba(47, 77, 62, .14);
+    border-top: 4px solid #74756f;
+    border-radius: 12px;
+}
+
+.resumen-estado strong,
+.resumen-estado span {
+    display: block;
+}
+
+.resumen-estado strong {
+    margin-bottom: 5px;
+    color: #292b27;
+    font-size: .82rem;
+}
+
+.resumen-estado span {
+    color: #716e66;
+    font-size: .78rem;
+}
+
+.resumen-estado[data-tipo="por-abrir"] {
+    border-top-color: #287ca7;
+}
+
+.resumen-estado[data-tipo="abierto"] {
+    border-top-color: #3f7855;
+}
+
+.resumen-estado[data-tipo="por-cerrar"] {
+    border-top-color: #c28a18;
+}
+
+.resumen-estado[data-tipo="cerrado"] {
+    border-top-color: #a64d4d;
+}
+
+@media (max-width: 767px) {
+    .resumen-horario {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 420px) {
+    .resumen-horario {
+        grid-template-columns: 1fr;
+    }
+}

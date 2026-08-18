@@ -1,0 +1,116 @@
+# Carta Digital - Configuracion de Apache
+
+DirectoryIndex index.php
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Enviar el dominio sin www directamente a la URL pública definitiva.
+    # Esta regla se evalúa antes de HTTPS para evitar una redirección adicional.
+    RewriteCond %{HTTP_HOST} ^tortillasdelarriero\.cl$ [NC]
+    RewriteRule ^ https://www.tortillasdelarriero.cl%{REQUEST_URI} [R=301,L,NE]
+
+    # Forzar HTTPS solamente en el hosting.
+    RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:\d+)?$ [NC]
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+    # Consolidar las variantes de la portada y de la carta.
+    RewriteCond %{HTTP_HOST} ^(?:www\.)?tortillasdelarriero\.cl$ [NC]
+    RewriteRule ^index(?:\.php)?/?$ https://www.tortillasdelarriero.cl/ [R=301,L,NE]
+
+    RewriteCond %{HTTP_HOST} ^(?:www\.)?tortillasdelarriero\.cl$ [NC]
+    RewriteRule ^carta/+$ https://www.tortillasdelarriero.cl/carta [R=301,L,NE]
+
+    # La administración se publica únicamente mediante su subdominio.
+    RewriteCond %{HTTP_HOST} ^(?:www\.)?tortillasdelarriero\.cl$ [NC]
+    RewriteRule ^admin(?:/(.*))?/?$ https://administracion.tortillasdelarriero.cl/$1 [R=302,L,NE]
+
+    # En el subdominio, la raíz lleva directamente al login.
+    RewriteCond %{HTTP_HOST} ^administracion\.tortillasdelarriero\.cl$ [NC]
+    RewriteRule ^$ /login [R=302,L,NE]
+
+    # Si se solicita la carta desde el subdominio, enviarla al sitio público.
+    RewriteCond %{HTTP_HOST} ^administracion\.tortillasdelarriero\.cl$ [NC]
+    RewriteRule ^carta(?:\.php)?/?$ https://www.tortillasdelarriero.cl/carta [R=302,L,NE]
+
+    RewriteCond %{HTTP_HOST} ^administracion\.tortillasdelarriero\.cl$ [NC]
+    RewriteCond %{DOCUMENT_ROOT}/admin/$1.php -f
+    RewriteRule ^(.+?)/?$ admin/$1.php [END]
+
+    # Proteger carpetas internas.
+    RewriteRule ^(?:includes|database|scripts|tmp)(?:/|$) - [F,L,NC]
+
+    # No permitir scripts dentro de uploads.
+    RewriteRule ^uploads/.*\.(?:php[0-9]?|phtml|phar)$ - [F,L,NC]
+    RewriteCond %{REQUEST_FILENAME}.php -f
+    RewriteRule ^uploads/ - [F,L,NC]
+
+    # Redirigir las solicitudes GET con .php a la URL limpia.
+    RewriteCond %{REQUEST_METHOD} =GET
+    RewriteCond %{THE_REQUEST} \s/+(.+?)\.php(?:[?\s]) [NC]
+    RewriteRule ^ /%1 [R=301,L,NE]
+
+    # Resolver internamente las URL sin extension.
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME}.php -f
+    RewriteRule ^(.+?)/?$ $1.php [END]
+</IfModule>
+
+<FilesMatch "(^\.|\.(?:sql|ini|log|env|bak|dist|sh|ps1)$)">
+    Require all denied
+</FilesMatch>
+
+AddDefaultCharset UTF-8
+AddType application/manifest+json .webmanifest
+AddType application/json .json
+AddType application/javascript .js
+
+<IfModule mod_headers.c>
+    # Recordar durante un año que cada dominio debe abrirse únicamente por HTTPS.
+    # No se usa "preload" ni "includeSubDomains" para no afectar subdominios
+    # auxiliares del hosting que no forman parte de la aplicación.
+    Header always set Strict-Transport-Security "max-age=31536000"
+
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+
+    # Limitar los recursos que puede ejecutar la aplicación. Se conservan los
+    # proveedores usados por Analytics, Bootstrap y el generador de códigos QR.
+    Header always set Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; img-src 'self' data: blob: https://www.google-analytics.com https://*.google-analytics.com; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; font-src 'self' data:; media-src 'self'; worker-src 'self' blob:; manifest-src 'self'; upgrade-insecure-requests"
+
+    # Evitar que el panel administrativo aparezca en buscadores.
+    SetEnvIf Host "^administracion\.tortillasdelarriero\.cl$" ES_ADMIN_HOST
+    Header always set X-Robots-Tag "noindex, nofollow, noarchive" env=ES_ADMIN_HOST
+</IfModule>
+
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript
+    AddOutputFilterByType DEFLATE application/javascript application/json application/xml
+    AddOutputFilterByType DEFLATE image/svg+xml
+</IfModule>
+
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpeg "access plus 30 days"
+    ExpiresByType image/png "access plus 30 days"
+    ExpiresByType image/webp "access plus 30 days"
+    ExpiresByType image/svg+xml "access plus 30 days"
+    ExpiresByType text/css "access plus 7 days"
+    ExpiresByType text/javascript "access plus 7 days"
+    ExpiresByType application/javascript "access plus 7 days"
+    ExpiresByType application/x-javascript "access plus 7 days"
+    ExpiresByType application/manifest+json "access plus 1 day"
+</IfModule>
+
+# php -- BEGIN cPanel-generated handler, do not edit
+# Set the “ea-php81” package as the default “PHP” programming language.
+<IfModule mime_module>
+  AddHandler application/x-httpd-ea-php81 .php .php8 .phtml
+</IfModule>
+# php -- END cPanel-generated handler, do not edit

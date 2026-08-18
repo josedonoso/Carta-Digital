@@ -1,0 +1,349 @@
+.producto-img-tabla,
+.table img {
+    display: block;
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    background: #292929;
+    border: 1px solid rgba(212, 175, 55, .16);
+    border-radius: 13px;
+    box-shadow: 0 5px 13px rgba(0, 0, 0, .25);
+}
+
+.producto-filtro {
+    max-width: 380px;
+}
+
+.producto-filtros {
+    display: grid;
+    grid-template-columns: minmax(220px, 1.5fr) repeat(4, minmax(135px, 1fr));
+    gap: 12px;
+    margin-bottom: 6px;
+    padding: 16px;
+    background: #f6f8f7;
+    border: 1px solid #dde3df;
+    border-radius: 13px;
+}
+
+.producto-filtros .form-label {
+    font-size: .74rem;
+    text-transform: uppercase;
+}
+
+.producto-limpiar-filtros {
+    grid-column: 1 / -1;
+    text-align: right;
+}
+
+.resultado-filtros {
+    min-height: 22px;
+    margin: 8px 2px 10px;
+    color: #6b706b;
+    font-size: .8rem;
+    font-weight: 650;
+}
+
+.producto-filtro .form-control,
+.producto-filtro.form-control {
+    padding-left: 15px;
+}
+
+.table td:nth-child(2) strong,
+.table td:nth-child(3) strong {
+    color: #f1eee6;
+}
+
+.table td:nth-child(2) > strong {
+    display: inline-block;
+    margin-bottom: 3px;
+    font-size: .96rem;
+}
+
+.table td:nth-child(4) {
+    font-weight: 750;
+}
+
+.table small.text-muted,
+.table span.text-muted {
+    color: #98958e !important;
+    line-height: 1.4;
+}
+
+.table .badge {
+    margin-top: 5px;
+}
+
+.table .bg-warning {
+    color: #231c08 !important;
+    background: #d4af37 !important;
+}
+
+.table td.text-end {
+    min-width: 205px;
+}
+
+.table td.text-end .btn-sm {
+    min-width: 74px;
+}
+
+.accion-producto {
+    display: inline-flex;
+    margin: 2px 0 2px 3px;
+}
+
+.accion-producto .btn {
+    width: 100%;
+}
+
+input[type="file"].form-control {
+    padding: 8px 10px;
+}
+
+input[type="file"]::file-selector-button {
+    margin: -8px 12px -8px -10px;
+    padding: 11px 14px;
+    color: #ddd8ce;
+    background: #303030;
+    border: 0;
+    border-right: 1px solid #484848;
+    cursor: pointer;
+}
+
+.nueva-imagen-preview {
+    display: block;
+    width: 130px;
+    height: 130px;
+    margin-top: 11px;
+    object-fit: cover;
+    background: #f1f3f2;
+    border: 1px solid #d9e0dc;
+    border-radius: 13px;
+    box-shadow: 0 6px 16px rgba(32, 48, 40, .1);
+}
+
+textarea.form-control {
+    min-height: 82px;
+    resize: vertical;
+}
+
+.etiquetas-selector {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.etiquetas-selector label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 11px;
+    background: #f6f8f7;
+    border: 1px solid #d9e0dc;
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+/* En tablets y pantallas medianas la tabla se convierte en tarjetas.
+   Así las acciones siempre quedan visibles sin desplazamiento horizontal. */
+@media (max-width: 1400px) {
+    .producto-filtros {
+        grid-template-columns: 1fr 1fr;
+        padding: 13px;
+    }
+
+    .producto-busqueda {
+        grid-column: 1 / -1;
+    }
+    .card-body > .table-responsive {
+        width: 100%;
+        margin-right: 0;
+        margin-bottom: 0;
+        margin-left: 0;
+        overflow-x: clip;
+        overflow-y: visible;
+    }
+
+    .table,
+    .table tbody {
+        display: block;
+        width: 100%;
+    }
+
+    .table thead {
+        display: none;
+    }
+
+    .table tbody tr {
+        display: grid;
+        grid-template-columns: 74px repeat(2, minmax(0, 1fr));
+        gap: 0 13px;
+        margin-bottom: 15px;
+        padding: 14px;
+        color: #292b27;
+        background: #fff;
+        border: 1px solid #d9ddda;
+        border-radius: 14px;
+        box-shadow: 0 7px 18px rgba(32, 48, 40, .08);
+    }
+
+    .table tbody tr:last-child {
+        margin-bottom: 0;
+    }
+
+    .table tbody td {
+        display: block;
+        padding: 7px 0;
+        border: 0;
+        white-space: normal;
+        color: #292b27;
+        background: #fff;
+    }
+
+    .table tbody td::before {
+        display: block;
+        margin-bottom: 3px;
+        color: #5f645f;
+        font-size: .67rem;
+        font-weight: 750;
+        letter-spacing: .055em;
+        text-transform: uppercase;
+    }
+
+    .table tbody td:nth-child(1) {
+        grid-row: 1 / span 2;
+        grid-column: 1;
+        padding-top: 3px;
+    }
+
+    .table tbody td:nth-child(2) {
+        grid-column: 2 / 4;
+        padding-top: 2px;
+    }
+
+    .table tbody td:nth-child(2)::before {
+        content: "Producto";
+    }
+
+    .table tbody td:nth-child(3) {
+        grid-column: 2 / 4;
+        padding-bottom: 11px;
+    }
+
+    .table tbody td:nth-child(3)::before {
+        content: "Categoría";
+    }
+
+    .table tbody td:nth-child(4) {
+        grid-column: 1;
+        padding-top: 11px;
+        border-top: 1px solid #e1e4e2;
+    }
+
+    .table tbody td:nth-child(5) {
+        grid-column: 2;
+        padding-top: 11px;
+        border-top: 1px solid #e1e4e2;
+    }
+
+    .table tbody td:nth-child(6) {
+        grid-column: 3;
+        padding-top: 11px;
+        border-top: 1px solid #e1e4e2;
+    }
+
+    .table tbody td:nth-child(7) {
+        grid-column: 1 / -1;
+    }
+
+    .table tbody td:nth-child(4)::before {
+        content: "Precio";
+    }
+
+    .table tbody td:nth-child(5)::before {
+        content: "Visible / Oculto";
+    }
+
+    .table tbody td:nth-child(6)::before {
+        content: "Disponible / Agotado";
+    }
+
+    .table tbody td:nth-child(7)::before {
+        content: "Acciones";
+        margin-bottom: 8px;
+    }
+
+    .producto-img-tabla,
+    .table img {
+        width: 68px;
+        height: 68px;
+    }
+
+    .table {
+        font-size: .84rem;
+    }
+
+    .table td.text-end {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+        min-width: 0;
+        margin-top: 3px;
+        padding-top: 12px;
+        text-align: left !important;
+        border-top: 1px solid #e1e4e2;
+    }
+
+    .table td.text-end::before {
+        flex-basis: 100%;
+    }
+
+    .table td.text-end .btn {
+        flex: 1 1 105px;
+        min-width: 0;
+        margin: 0;
+        padding: 8px 9px;
+        border-radius: 9px;
+    }
+
+    .table td.text-end .accion-producto {
+        display: flex;
+        flex: 1 1 105px;
+        margin: 0;
+    }
+
+    .table tbody tr:has(td[colspan]) {
+        display: block;
+    }
+
+    .table tbody td[colspan] {
+        text-align: center !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .producto-filtros {
+        grid-template-columns: 1fr;
+    }
+
+    .producto-busqueda {
+        grid-column: auto;
+    }
+}
+
+@media (max-width: 390px) {
+    .table tbody tr {
+        grid-template-columns: 62px repeat(2, minmax(0, 1fr));
+        padding: 12px;
+    }
+
+    .producto-img-tabla,
+    .table img {
+        width: 58px;
+        height: 58px;
+    }
+
+    .table td.text-end .btn {
+        flex-basis: calc(50% - 4px);
+        font-size: .73rem;
+    }
+}

@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /includes/
+Disallow: /scripts/
+Disallow: /tmp/
+
+Sitemap: https://www.tortillasdelarriero.cl/sitemap.xml

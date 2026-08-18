@@ -1,0 +1,168 @@
+:root {
+    --verde: #294637;
+    --cobre: #a95435;
+    --gris: #5e625d;
+    --papel: #fbf8f1;
+    --borde: #ded7cb;
+}
+
+.pdf-acciones,
+.carta-pdf {
+    max-width: 210mm;
+    margin-inline: auto;
+}
+
+.carta-pdf {
+    min-height: 297mm;
+    padding: 16mm 18mm 20mm;
+    color: #252a26;
+    background: #fff;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, .12);
+}
+
+.pdf-portada {
+    margin-bottom: 8mm;
+    text-align: center;
+}
+
+.pdf-portada img {
+    display: block;
+    width: auto;
+    max-width: 48mm;
+    height: auto;
+    max-height: 28mm;
+    margin: 0 auto 3mm;
+    object-fit: contain;
+}
+
+.pdf-portada h1 {
+    margin: 0;
+    color: var(--verde);
+    font-size: 26pt;
+    font-weight: 700;
+}
+
+.pdf-portada p {
+    margin: 1mm 0 0;
+    color: var(--gris);
+    font-size: 11pt;
+}
+
+.categoria-pdf h2 {
+    margin: 7mm 0 3mm;
+    color: var(--verde);
+    font-size: 18pt;
+    font-weight: 700;
+    break-after: avoid;
+}
+
+.categoria-pdf h3 {
+    margin: 4mm 0 2mm;
+    color: var(--cobre);
+    font-size: 14pt;
+    font-weight: 700;
+    break-after: avoid;
+}
+
+.aviso-alcohol-pdf {
+    display: block;
+    width: 75mm;
+    height: auto;
+    margin: 0 auto 4mm;
+}
+
+.producto-pdf {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 32mm;
+    gap: 4mm;
+    align-items: start;
+    margin-bottom: 2mm;
+    padding: 2.5mm 3mm;
+    background: var(--papel);
+    border: .3mm solid var(--borde);
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+.producto-pdf h4 {
+    margin: 0;
+    font-size: 11pt;
+    font-weight: 700;
+}
+
+.producto-pdf h4 span {
+    color: #9b2d2d;
+    font-size: 8pt;
+}
+
+.producto-pdf p {
+    margin: .7mm 0 0;
+    color: var(--gris);
+    font-size: 8.5pt;
+    line-height: 1.3;
+}
+
+.producto-pdf .opciones-pdf {
+    color: var(--verde);
+    font-size: 8pt;
+}
+
+.precio-pdf {
+    color: var(--cobre);
+    font-size: 11pt;
+    text-align: right;
+}
+
+.pie-pdf {
+    margin-top: 8mm;
+    padding-top: 3mm;
+    color: var(--gris);
+    border-top: .3mm solid #d9d2c5;
+    font-size: 8pt;
+}
+
+.salto-pagina {
+    break-before: page;
+    page-break-before: always;
+}
+
+@page {
+    size: A4 portrait;
+    margin: 14mm 16mm 18mm;
+}
+
+@media print {
+    html,
+    body {
+        background: #fff !important;
+    }
+
+    .no-imprimir {
+        display: none !important;
+    }
+
+    main.container {
+        width: auto;
+        max-width: none;
+        margin: 0;
+        padding: 0 !important;
+    }
+
+    .carta-pdf {
+        width: auto;
+        max-width: none;
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+    }
+
+    .pdf-portada {
+        margin-top: 0;
+    }
+
+    * {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+}
