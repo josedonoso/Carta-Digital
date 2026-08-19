@@ -29,9 +29,4 @@ Carta digital para **Tortillas del Arriero**, un restaurante ubicado en Pinto, R
 
 ---
 
-📞 Créditos y contacto
-Desarrollado por: José Donoso
-Empresa: Tortillas del Arriero
-Sitio web: www.tortillasdelarriero.cl
-Contacto: +56 9 4065 1683
-Email: contacto@tortillasdelarriero.cl
+
